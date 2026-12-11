@@ -23,26 +23,49 @@ jobs:
 
       - name: Check secrets are configured
         env:
-          MY_EMAIL: ${{ secrets.MY_EMAIL }}
-          MY_PASSWORD: ${{ secrets.MY_PASSWORD }}
+          ACCOUNT_SID: ${{ secrets.ACCOUNT_SID }}
+          API_KEY: ${{ secrets.API_KEY }}
+          API_SECRET: ${{secrets.API_SECRET}}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
+          TWILIO_API_KEY: ${{ secrets.TWILIO_API_KEY }}
+          VONAGE_API_KEY: ${{ secrets.VONAGE_API_KEY }}
+          VONAGE_API_SECRET: ${{ secrets.VONAGE_API_SECRET }}
         run: |
-          if [ -z "$MY_EMAIL" ]; then
-            echo "MY_EMAIL secret is not set!"
-            echo "Go to Settings > Secrets > Actions and add it."
+          if [ -z "$ACCOUNT_SID" ]; then
+            echo "ACCOUNT_SID secret is not set!"
             exit 1
-          else
-            echo "MY_EMAIL is configured"
           fi
 
-          if [ -z "$MY_PASSWORD" ]; then
-            echo "MY_PASSWORD secret is not set!"
-            echo "Go to Settings > Secrets > Actions and add it."
+          if [ -z "$API_KEY" ]; then
+            echo "API_KEY secret is not set!"
             exit 1
-          else
-            echo "MY_PASSWORD is configured"
           fi
 
-          echo ""
+          if [ -z "$API_SECRET" ]; then
+            echo "API_SECRET secret is not set!"
+            exit 1
+          fi
+
+          if [ -z "$AUTH_TOKEN" ]; then
+            echo "AUTH_TOKEN secret is not set!"
+            exit 1
+          fi
+
+          if [ -z "$TWILIO_API_KEY" ]; then
+            echo "TWILIO_API_KEY secret is not set!"
+            exit 1
+          fi
+
+          if [ -z "$VONAGE_API_KEY" ]; then
+            echo "VONAGE_API_KEY secret is not set!"
+            exit 1
+          fi
+
+          if [ -z "$VONAGE_API_SECRET" ]; then
+            echo "VONAGE_API_SECRET secret is not set!"
+            exit 1
+          fi
+
           echo "All secrets are configured!"
 
       - name: Check required files exist
@@ -60,13 +83,6 @@ jobs:
             echo "requirements.txt found"
           else
             echo "requirements.txt not found!"
-            exit 1
-          fi
-
-          if [ -f "birthdays.csv" ]; then
-            echo "birthdays.csv found"
-          else
-            echo "birthdays.csv not found!"
             exit 1
           fi
 
