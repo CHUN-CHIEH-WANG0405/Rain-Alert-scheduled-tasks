@@ -1,12 +1,16 @@
 import requests
+import os
 from datetime import *
 from vonage import Auth, Vonage
 from vonage_sms import SmsMessage, SmsResponse
 
-account_sid = "AC1cdc90c1b2a4a25be66d9d7cacf51266"
-auth_token = "feb062dbabae1782c860919c55c9efd6"
-api_secret = "L9kf2H2YJP40CrGRewX5Kfmx3mCbjxeW"
-curapi_key = "SKde313d6734609cf4f469c82bc27d1b01"
+vonage_api_key = os.getenv("VONAGE_API_KEY")
+vonage_api_secret = os.getenv("VONAGE_API_SECRET")
+
+account_sid = os.getenv("ACCOUNT_SID")
+auth_token = os.getenv("AUTH_TOKEN")
+api_secret = os.getenv("API_SECRET")
+twilio_api_key = os.getenv("TWILIO_API_KEY")
 
 api_key = "cef79f8af41a2ba4a37c044a76ee3f20"
 
@@ -45,7 +49,7 @@ for i in id_list:
         will_rain = True
 
 if will_rain:
-    # client = Client(curapi_key, api_secret, account_sid)
+    # client = Client(twilio_api_key, api_secret, account_sid)
     # message = client.messages.create(
     #     body = "It's going to rain today. Remember to bring an ☂",
     #     from_ = "+17372508034",
@@ -56,8 +60,8 @@ if will_rain:
 
     client = Vonage(
         Auth(
-            api_key = "6d40d6e2",
-            api_secret = "9J(!ls*a$hq30*65m$"
+            api_key = vonage_api_key,
+            api_secret = vonage_api_secret
         )
     )
 
